@@ -6,6 +6,7 @@ import com.amaannaleem.wanderleaf.R;
 import com.amaannaleem.wanderleaf.ui.kit.Kit;
 import com.amaannaleem.wanderleaf.ui.kit.Scenery;
 import com.amaannaleem.wanderleaf.ui.kit.ScreenTab;
+import com.amaannaleem.wanderleaf.ui.place.MemoryMapActivity;
 import com.amaannaleem.wanderleaf.ui.place.OfflineMapsActivity;
 import com.amaannaleem.wanderleaf.ui.place.SavedPlacesActivity;
 import com.amaannaleem.wanderleaf.ui.tools.BookingActivity;
@@ -35,6 +36,8 @@ public class ToolsTab extends ScreenTab {
         pair(R.drawable.ic_download, "Offline maps", "No signal needed", OfflineMapsActivity.class,
                 R.drawable.ic_bookmark, "Saved places", "Your favourites", SavedPlacesActivity.class);
         Kit b = k.card();
+        b.item(R.drawable.ic_map, "Memory map", "Photos and notes from places you visited", null,
+                () -> host().open(MemoryMapActivity.class));
         b.item(R.drawable.ic_flight, "Hotels and flights", "Search with your trip dates filled in", null,
                 () -> host().open(BookingActivity.class));
     }

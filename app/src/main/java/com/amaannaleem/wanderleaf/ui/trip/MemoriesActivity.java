@@ -19,6 +19,7 @@ import com.amaannaleem.wanderleaf.data.Trips;
 import com.amaannaleem.wanderleaf.ui.kit.Kit;
 import com.amaannaleem.wanderleaf.ui.kit.Scenery;
 import com.amaannaleem.wanderleaf.ui.kit.ScreenActivity;
+import com.amaannaleem.wanderleaf.ui.place.MemoryMapActivity;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -80,6 +81,7 @@ public class MemoriesActivity extends ScreenActivity {
         Kit row = k.across(4);
         row.share(row.plainButton("Photos", R.drawable.ic_photo, R.color.leaf, R.color.on_leaf, () -> pick.launch("image/*")), 10);
         row.share(row.plainButton("Write", R.drawable.ic_journal, R.color.leaf_soft, R.color.ink, () -> write(null)), 0);
+        k.soft("Memory map", R.drawable.ic_map, () -> open(MemoryMapActivity.class, "trip", trip.id));
         if (photos.isEmpty() && notes.isEmpty()) {
             k.empty(Scenery.BEACH, "Keep the good days", "Add photos and write down what you want to remember.", null, null);
         }
@@ -117,6 +119,12 @@ public class MemoriesActivity extends ScreenActivity {
             big.setAdjustViewBounds(true);
             Media.show(big, p.str("file"), 1600);
             s.wide(big, 10);
+            if (!p.str("title").isEmpty()) s.wide(s.label(p.str("title"), 20, R.color.ink, R.font.display), 10);
+            if (!p.str("text").isEmpty()) s.text(p.str("text"));
+            s.soft(p.has("lat") ? "Show on the map" : "Add to the map", R.drawable.ic_map, () -> {
+                d.dismiss();
+                open(MemoryMapActivity.class, "trip", trip.id, "place", p.id);
+            });
             s.danger("Delete photo", R.drawable.ic_delete, () -> {
                 d.dismiss();
                 Media.file(this, p.str("file")).delete();
@@ -144,6 +152,12 @@ public class MemoriesActivity extends ScreenActivity {
                 }
                 d.dismiss();
                 refresh();
+            });
+            if (old != null) s.soft(n.has("lat") ? "Show on the map" : "Add to the map", R.drawable.ic_map, () -> {
+                if (Kit.val(text).isEmpty() && !Kit.wrong(text, "Write something first")) return;
+                db().save(n.set("title", Kit.val(title)).set("text", Kit.val(text)));
+                d.dismiss();
+                open(MemoryMapActivity.class, "trip", trip.id, "place", n.id);
             });
             if (old != null) s.danger("Delete page", R.drawable.ic_delete, () -> {
                 db().delete(n);

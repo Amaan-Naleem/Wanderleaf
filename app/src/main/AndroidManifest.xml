@@ -68,6 +68,7 @@
         <activity android:name=".ui.trip.PackingActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.place.PlaceActivity" />
         <activity android:name=".ui.place.TripMapActivity" />
+        <activity android:name=".ui.place.MemoryMapActivity" />
         <activity android:name=".ui.place.SavedPlacesActivity" />
         <activity android:name=".ui.place.OfflineMapsActivity" />
         <activity android:name=".ui.tools.DocumentsActivity" />
