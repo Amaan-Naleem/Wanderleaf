@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0D1713</color>
+    <color name="surface">#16241D</color>
+    <color name="surface_soft">#20332A</color>
+    <color name="ink">#EAF3EA</color>
+    <color name="ink_soft">#A3B8AA</color>
+    <color name="line">#2B4036</color>
+    <color name="leaf">#7FD3A2</color>
+    <color name="leaf_soft">#224A37</color>
+    <color name="on_leaf">#08261A</color>
+    <color name="sun">#F2AD68</color>
+    <color name="sun_soft">#46301B</color>
+    <color name="water">#83CBE3</color>
+    <color name="water_soft">#1B3C49</color>
+    <color name="berry">#F1959E</color>
+    <color name="berry_soft">#4B2329</color>
+</resources>

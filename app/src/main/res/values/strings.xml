@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wanderleaf</string>
+    <string name="credit">Made by Amaan Naleem</string>
+    <!-- Contact us and Report a problem open an email to this address -->
+    <string name="support_email">AmaanNlm2006@gmail.com</string>
+</resources>

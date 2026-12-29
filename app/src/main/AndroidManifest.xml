@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Wanderleaf">
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Wanderleaf.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.OnboardingActivity" />
+        <activity android:name=".ui.AuthActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.MainActivity" android:launchMode="singleTop" />
+        <activity android:name=".ui.trip.TripEditActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.trip.TripDetailActivity" />
+        <activity android:name=".ui.trip.ChatActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.trip.InviteActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.trip.ItineraryActivity" />
+        <activity android:name=".ui.trip.PlannerActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.trip.ExpensesActivity" />
+        <activity android:name=".ui.trip.MemoriesActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.trip.PackingActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.place.PlaceActivity" />
+        <activity android:name=".ui.place.TripMapActivity" />
+        <activity android:name=".ui.place.SavedPlacesActivity" />
+        <activity android:name=".ui.place.OfflineMapsActivity" />
+        <activity android:name=".ui.tools.DocumentsActivity" />
+        <activity android:name=".ui.tools.DocViewerActivity" />
+        <activity android:name=".ui.tools.WeatherActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.tools.TranslatorActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.tools.CurrencyActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.tools.SafetyActivity" />
+        <activity android:name=".ui.tools.BookingActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.account.ProfileEditActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.account.NotificationsActivity" />
+        <activity android:name=".ui.account.SettingsActivity" />
+        <activity android:name=".ui.account.SupportActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.account.TextActivity" />
+        <activity android:name=".ui.account.PremiumActivity" />
+        <activity android:name=".ui.account.AdminActivity" android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".data.LiveLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <service
+            android:name=".data.PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <receiver android:name=".data.ReminderReceiver" android:exported="false" />
+        <receiver android:name=".data.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

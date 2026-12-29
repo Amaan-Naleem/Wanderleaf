@@ -1,0 +1,30 @@
+Wanderleaf update - changed lines (line numbers in the new files)
+
+README.md: 5, 37-44, 51, 60, 63, 68
+build.gradle: 4
+firestore.rules: 44-46
+app/build.gradle: 8, 65, 67-69
+app/src/main/AndroidManifest.xml: 62
+app/src/main/assets/lang/si.json: 138-544
+app/src/main/assets/lang/ta.json: 138-544
+app/src/main/java/com/amaannaleem/wanderleaf/App.java: 42-43
+app/src/main/java/com/amaannaleem/wanderleaf/data/Cloud.java: 38-40, 127, 134, 145, 239-247, 265-367, 370, 400
+app/src/main/java/com/amaannaleem/wanderleaf/data/Media.java: 77-112
+app/src/main/java/com/amaannaleem/wanderleaf/data/Net.java: 92-104
+app/src/main/java/com/amaannaleem/wanderleaf/data/TravelApi.java: 13, 133-134, 158-210
+app/src/main/java/com/amaannaleem/wanderleaf/data/Trips.java: 18
+app/src/main/java/com/amaannaleem/wanderleaf/ui/MainActivity.java: 16, 53-64
+app/src/main/java/com/amaannaleem/wanderleaf/ui/account/AdminActivity.java: 252
+app/src/main/java/com/amaannaleem/wanderleaf/ui/account/NotificationsActivity.java: 13, 47, 55
+app/src/main/java/com/amaannaleem/wanderleaf/ui/account/SettingsActivity.java: 141, 157
+app/src/main/java/com/amaannaleem/wanderleaf/ui/account/SupportActivity.java: 25
+app/src/main/java/com/amaannaleem/wanderleaf/ui/account/TextActivity.java: 10-11, 14
+app/src/main/java/com/amaannaleem/wanderleaf/ui/kit/I18n.java: 33-46
+app/src/main/java/com/amaannaleem/wanderleaf/ui/place/PlaceActivity.java: 18-19, 45, 50, 70, 72-79, 124, 133-136, 193-235
+app/src/main/java/com/amaannaleem/wanderleaf/ui/trip/ChatActivity.java: NEW FILE
+app/src/main/java/com/amaannaleem/wanderleaf/ui/trip/MemoriesActivity.java: 94
+app/src/main/java/com/amaannaleem/wanderleaf/ui/trip/TripDetailActivity.java: 74, 78-79, 102-117
+app/src/main/java/com/amaannaleem/wanderleaf/ui/trip/TripPdf.java: NEW FILE
+app/src/main/res/drawable/ic_send.xml: NEW FILE
+app/src/test/java/com/amaannaleem/wanderleaf/TripsTest.java: NEW FILE
+docs/privacy.html: NEW FILE

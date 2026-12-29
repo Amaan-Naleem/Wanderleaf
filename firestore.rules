@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function profile() { return get(/databases/$(db)/documents/users/$(me())).data; }
+    function active() { return request.auth != null && profile().get('disabled', false) != true; }
+    function admin() { return active() && profile().get('role', 'user') == 'admin'; }
+    function member(trip) {
+      return active() && me() in get(/databases/$(db)/documents/trips/$(trip)).data.members;
+    }
+
+    // Profiles. Nobody can give themselves the admin role: set role = "admin" in the Firebase console.
+    match /users/{uid} {
+      allow read: if request.auth != null && (me() == uid || admin());
+      allow create: if request.auth != null && me() == uid
+        && !request.resource.data.keys().hasAny(['role', 'disabled']);
+      allow update: if admin() || (request.auth != null && me() == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'disabled']));
+      allow delete: if request.auth != null && me() == uid;
+      match /items/{item} {
+        allow read, delete: if request.auth != null && me() == uid;
+        allow create, update: if active() && me() == uid;
+      }
+    }
+
+    // Trips are visible only to the people in them.
+    match /trips/{trip} {
+      allow read: if active() && me() in resource.data.members;
+      allow create: if active() && request.resource.data.owner == me()
+        && request.resource.data.members == [me()];
+      // Members edit the trip, but only add or remove themselves.
+      allow update: if active() && request.resource.data.owner == resource.data.owner && (
+        (me() in resource.data.members
+          && resource.data.members.removeAll(request.resource.data.members).hasOnly([me()])
+          && request.resource.data.members.removeAll(resource.data.members).size() == 0)
+        ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'syncedAt'])
+          && request.resource.data.members.removeAll(resource.data.members) == [me()]
+          && resource.data.members.removeAll(request.resource.data.members).size() == 0));
+      allow delete: if active() && resource.data.owner == me();
+      match /items/{item} {
+        allow read, write: if member(trip);
+      }
+      match /photos/{photo} {
+        allow read, write: if member(trip);
+      }
+    }
+
+    // An invite code can be opened by someone who knows it, but codes cannot be listed.
+    match /invites/{code} {
+      allow get: if active();
+      allow create: if active() && request.resource.data.owner == me();
+      allow update: if active() && resource.data.owner == me() && request.resource.data.owner == me();
+      allow delete: if active() && resource.data.owner == me();
+    }
+
+    match /reviews/{id} {
+      allow read: if active();
+      allow create: if active() && request.resource.data.owner == me();
+      allow update: if admin() || (active() && resource.data.owner == me() && request.resource.data.owner == me());
+      allow delete: if admin() || (active() && resource.data.owner == me());
+    }
+    match /reports/{id} {
+      allow create: if active() && request.resource.data.owner == me();
+      allow read, update, delete: if admin();
+    }
+    match /{shared}/{id} {
+      allow read: if shared in ['places', 'categories', 'broadcasts'] && active();
+      allow write: if shared in ['places', 'categories', 'broadcasts'] && admin();
+    }
+  }
+}

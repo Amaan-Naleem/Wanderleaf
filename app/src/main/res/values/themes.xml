@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Wanderleaf" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/leaf</item>
+        <item name="colorOnPrimary">@color/on_leaf</item>
+        <item name="colorPrimaryContainer">@color/leaf_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/leaf</item>
+        <item name="colorOnSecondary">@color/on_leaf</item>
+        <item name="colorSecondaryContainer">@color/leaf_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorTertiary">@color/sun</item>
+        <item name="colorError">@color/berry</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_soft</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:fontFamily">@font/body</item>
+        <item name="fontFamily">@font/body</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Wanderleaf.Splash">
+        <item name="android:windowBackground">@color/splash_bg</item>
+    </style>
+
+    <style name="Text.Display" parent="">
+        <item name="android:fontFamily">@font/display</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">30sp</item>
+    </style>
+</resources>
